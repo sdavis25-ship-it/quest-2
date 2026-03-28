@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>User</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>User Info</h2>
+
+<div id="info"></div>
+
+<br>
+
+<a href="list.html">Back</a>
+
+<script>
+
+let id =
+new URLSearchParams(window.location.search).get("id");
+
+let users =
+JSON.parse(localStorage.getItem("users")) || [];
+
+let user =
+users.find(function(u){ return u.id == id; });
+
+document.getElementById("info").innerHTML =
+
+"First: " + user.first + "<br>" +
+"Last: " + user.last + "<br>" +
+"Gender: " + user.gender + "<br>" +
+"Age: " + user.age;
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>

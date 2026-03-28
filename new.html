@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>New User</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: Arial; }
+input, select { margin:5px; }
+</style>
+
+</head>
+
+<body>
+
+<h2>New User</h2>
+
+First Name:
+<input id="first">
+
+<br>
+
+Last Name:
+<input id="last">
+
+<br>
+
+Gender:
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<br>
+
+Age:
+<input id="age" type="number">
+
+<br><br>
+
+<button onclick="saveUser()">Save</button>
+
+<br><br>
+
+<a href="list.html">Go to list</a>
+
+<script>
+
+function saveUser(){
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let user = {
+id: Date.now(),
+first: document.getElementById("first").value,
+last: document.getElementById("last").value,
+gender: document.getElementById("gender").value,
+age: document.getElementById("age").value
+};
+
+users.push(user);
+
+localStorage.setItem("users", JSON.stringify(users));
+
+window.location = "list.html";
+
+}
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
